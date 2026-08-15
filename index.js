@@ -218,47 +218,43 @@ async function main() {
   }
 
   // 4. Scaffolding -------------------------------------------------------
-  const s = p.spinner();
-  s.start(`Scaffolding project in ${targetDir}`);
+  p.log.step(`Scaffolding project in ${targetDir}`);
 
   try {
     await copyTemplate(targetDir);
     await renameGitignore(targetDir);
     await patchPackageJson(targetDir, projectName);
   } catch (err) {
-    s.stop("Scaffolding failed");
     bail(err instanceof Error ? err.message : String(err));
   }
-  s.stop("Template copied");
+  p.log.success("Template copied");
 
   const packageManager = detectPackageManager();
   const proc = new Process();
 
   // 5. Install deps ------------------------------------------------------
   if (doInstall) {
-    s.start(`Installing dependencies with ${packageManager}`);
+    p.log.step(`Installing dependencies with ${packageManager}`);
     try {
       await installDeps(targetDir, packageManager, proc);
     } catch (err) {
-      s.stop("Install failed");
       if (err instanceof ProcessError) bail(`\`${err.command}\` failed: ${err.stderr.trim() || err.message}`);
       bail(err instanceof Error ? err.message : String(err));
     }
-    s.stop("Dependencies installed");
+    p.log.success("Dependencies installed");
   } else {
     p.log.warn(`Skipping dependency install. Run \`${packageManager} install\` later.`);
   }
 
   // 6. git init ----------------------------------------------------------
   if (doGit) {
-    s.start("Initializing git repository");
+    p.log.step("Initializing git repository");
     try {
       await initGit(targetDir, proc);
     } catch (err) {
-      s.stop("git init failed");
       p.log.warn(`git setup failed: ${err instanceof Error ? err.message : String(err)}`);
     }
-    s.stop("Git repository initialized");
+    p.log.success("Git repository initialized");
   }
 
   // 7. Outro -------------------------------------------------------------
