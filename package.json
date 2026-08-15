@@ -1,0 +1,41 @@
+{
+  "name": "create-fullnative",
+  "version": "0.1.0",
+  "description": "Scaffold a TypeScript automation project powered by fullnative.",
+  "type": "module",
+  "bin": {
+    "create-fullnative": "index.js"
+  },
+  "files": [
+    "index.js",
+    "template",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "create",
+    "fullnative",
+    "scaffold",
+    "starter",
+    "template",
+    "typescript",
+    "automation"
+  ],
+  "author": "Zeltri",
+  "license": "MIT",
+  "homepage": "https://github.com/zeltri/create-fullnative#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeltri/create-fullnative.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zeltri/create-fullnative/issues"
+  },
+  "engines": {
+    "node": ">=20.12.0"
+  },
+  "dependencies": {
+    "@clack/prompts": "^1.7.0",
+    "fullnative": "^0.2.0"
+  }
+}
